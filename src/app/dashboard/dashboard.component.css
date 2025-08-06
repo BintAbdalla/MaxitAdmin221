@@ -1,0 +1,15 @@
+/* Tu peux étendre selon besoin, les couleurs sont dans :root */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 1rem;
+  text-align: left;
+}
+
+th {
+  background-color: var(--emerald-primary);
+  color: white;
+}

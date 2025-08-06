@@ -1,0 +1,31 @@
+<div class="p-6 max-w-4xl mx-auto bg-white shadow-md rounded-lg">
+  <h2 class="text-2xl font-bold text-emerald-600 mb-4">Nouvelle Transaction</h2>
+
+  <form class="grid grid-cols-2 gap-4 mb-6" (ngSubmit)="ajouterTransaction()">
+    <input type="text" placeholder="N° Transaction" [(ngModel)]="nouvelleTransaction.numeroTransaction" name="numeroTransaction" required class="input-field" />
+
+    <input type="text" placeholder="Nom Expéditeur" [(ngModel)]="nouvelleTransaction.nomExpediteur" name="nomExpediteur" required class="input-field" />
+
+    <input type="text" placeholder="Prénom Expéditeur" [(ngModel)]="nouvelleTransaction.prenomExpediteur" name="prenomExpediteur" required class="input-field" />
+
+    <input type="text" placeholder="Nom Destinataire" [(ngModel)]="nouvelleTransaction.nomDestinataire" name="nomDestinataire" required class="input-field" />
+
+    <input type="number" placeholder="Montant" [(ngModel)]="nouvelleTransaction.montant" name="montant" required min="1" class="input-field" />
+
+    <select [(ngModel)]="nouvelleTransaction.typeTransaction" name="typeTransaction" class="input-field">
+      <option value="Envoi">Envoi</option>
+      <option value="Réception">Réception</option>
+    </select>
+
+    <button type="submit" class="col-span-2 bg-emerald-600 hover:bg-emerald-700 text-white py-2 px-4 rounded transition">
+      Ajouter
+    </button>
+  </form>
+
+  <div *ngIf="transactions.length > 0">
+    <h3 class="text-xl font-semibold text-gray-700 mb-3">Liste des Transactions</h3>
+    <table class="w-full border border-gray-300 text-sm text-left">
+      <thead class="bg-emerald-100 text-emerald-800">
+        <tr>
+          <th class="p-2">N°</th>
+          <th class="p-2">Expéditeur</th>

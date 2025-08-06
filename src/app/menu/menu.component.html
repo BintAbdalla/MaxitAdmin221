@@ -1,0 +1,34 @@
+<nav class="menu-container" [@menuAnimation]>
+  <div class="menu-wrapper">
+    <ng-container *ngFor="let item of menuItems; trackBy: trackByFn">
+      <div class="menu-item-wrapper">
+        <a
+          [routerLink]="item.route"
+          class="menu-item"
+          [class.active]="activeTab === item.name"
+          (click)="setActiveTab(item.name)"
+          (mouseenter)="onItemHover(item.name)"
+          (mouseleave)="onItemLeave()"
+          [@itemHover]="hoveredItem === item.name ? 'hovered' : 'normal'"
+          tabindex="0"
+          >
+          <div 
+            class="active-indicator"
+            [@activeIndicator]="activeTab === item.name ? 'active' : 'inactive'"
+          ></div>
+
+          <div class="item-content">
+            <div class="icon-wrapper">
+              <i [ngClass]="item.icon" class="item-icon"></i>
+            </div>
+            <span class="item-text">{{ item.name }}</span>
+          </div>
+
+          <div class="hover-effect" 
+               [class.visible]="hoveredItem === item.name && activeTab !== item.name">
+          </div>
+        </a>
+      </div>
+    </ng-container>
+  </div>
+</nav>

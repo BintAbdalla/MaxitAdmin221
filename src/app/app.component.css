@@ -1,0 +1,24 @@
+
+.layout {
+  height: 100vh;
+}
+
+/* Sidebar ouverte ou fermée */
+app-menu {
+  transition: transform 0.3s ease;
+}
+app-menu.closed {
+  transform: translateX(-100%);
+}
+
+/* Quand sidebar est ouverte, on décale le main (sur desktop) */
+.main.shift-right {
+  margin-left: 280px; /* même largeur que votre sidebar */
+}
+
+/* Responsivité : sur mobile, on décale toujours la sidebar hors-canvas */
+@media (max-width: 768px) {
+  .main.shift-right {
+    margin-left: 0;
+  }
+}

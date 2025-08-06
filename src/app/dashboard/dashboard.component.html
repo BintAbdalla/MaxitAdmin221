@@ -1,0 +1,51 @@
+<div class="p-6 bg-[--bg-dark] min-h-screen text-white">
+  <h2 class="text-2xl font-bold mb-6">Tableau de bord</h2>
+
+  <!-- Cards Section -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+    <div class="p-4 bg-[--emerald-secondary] rounded-xl shadow-lg">
+      <h3 class="text-lg font-semibold">Solde total</h3>
+      <p class="text-2xl font-bold mt-2">{{ soldeTotal | number }} FCFA</p>
+    </div>
+
+    <div class="p-4 bg-[--accent-amber] rounded-xl shadow-lg">
+      <h3 class="text-lg font-semibold">Comptes bloqués</h3>
+      <p class="text-2xl font-bold mt-2">{{ comptesBloques }}</p>
+    </div>
+
+    <div class="p-4 bg-[--emerald-light] rounded-xl shadow-lg">
+      <h3 class="text-lg font-semibold">Transferts effectués</h3>
+      <p class="text-2xl font-bold mt-2">{{ transfertsEffectues }}</p>
+    </div>
+  </div>
+
+  <!-- Table des activités récentes -->
+  <div class="bg-white rounded-xl overflow-hidden shadow-lg">
+    <table class="w-full text-sm text-left text-gray-700">
+      <thead class="bg-[--emerald-primary] text-white">
+        <tr>
+          <th class="px-6 py-3">Date</th>
+          <th class="px-6 py-3">Description</th>
+          <th class="px-6 py-3">Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let activite of activitesRecentes" class="border-b hover:bg-gray-50">
+          <td class="px-6 py-4">{{ activite.date }}</td>
+          <td class="px-6 py-4">{{ activite.description }}</td>
+          <td class="px-6 py-4">
+            <span
+              [ngClass]="{
+                'bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs': activite.statut === 'Succès',
+                'bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs': activite.statut === 'En attente',
+                'bg-red-100 text-red-800 px-2 py-1 rounded-full text-xs': activite.statut === 'Bloqué'
+              }"
+            >
+              {{ activite.statut }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
